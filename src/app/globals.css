@@ -1,0 +1,485 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-rich: #06172d;
+  --color-forest: #03101f;
+  --color-deep: #0b2545;
+  --color-royal: #102b49;
+  --color-steel: #183653;
+  --color-gold: #c5cbd3;
+  --color-champ: #e8ebef;
+  --color-mgold: #8d9baa;
+  --color-obs: #171d25;
+  --color-ivory: #f5f6f8;
+  --color-cream: #ffffff;
+  --color-sage: #747e8b;
+  --color-ink: #232d3b;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Bulletproof Global Base Styles & Fallbacks */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: #03101f !important;
+  color: #f5f6f8;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #f5f6f8;
+  background-color: #03101f !important;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Ensure no image can ever blow up to unconstrained dimensions */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hard constraints for brand logos */
+.brand-logo-img,
+header img[src*="logo"],
+nav img[src*="logo"] {
+  width: 52px !important;
+  height: 52px !important;
+  max-width: 52px !important;
+  max-height: 52px !important;
+  object-fit: contain !important;
+}
+
+@media (min-width: 1024px) {
+  header img[src*="logo"],
+  nav img[src*="logo"] {
+    width: 56px !important;
+    height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: #c5cbd3;
+  color: #06172d;
+}
+
+:focus-visible {
+  outline: 2px solid #e8ebef;
+  outline-offset: 3px;
+}
+
+@layer utilities {
+  /* Silver Gradient on Dark Backgrounds */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #c5cbd3 0%, #ffffff 40%, #e8ebef 75%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* High-Contrast Deep Navy Gradient for Numerals on Light/White Backgrounds */
+  .text-numeral-navy {
+    color: #06172d;
+    background: linear-gradient(135deg, #06172d 0%, #0b2545 45%, #183653 85%, #2a4768 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(6, 23, 45, 0.15));
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, #aeb7c2 0%, #ffffff 50%, #c5cbd3 100%);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-64px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(64px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.in,
+  .reveal-left.in,
+  .reveal-right.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logo-coin-flip {
+  0% {
+    transform: perspective(600px) rotate3d(1, 1, 0, 0deg) scale(1);
+  }
+  25% {
+    transform: perspective(600px) rotate3d(1, 1, 0, 90deg) scale(1.06);
+  }
+  50% {
+    transform: perspective(600px) rotate3d(1, 1, 0, 180deg) scale(1.1);
+  }
+  75% {
+    transform: perspective(600px) rotate3d(1, 1, 0, 270deg) scale(1.06);
+  }
+  100% {
+    transform: perspective(600px) rotate3d(1, 1, 0, 360deg) scale(1);
+  }
+}
+
+.logo-coin-link .brand-logo-img {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.logo-coin-link.is-flipping .brand-logo-img {
+  animation: logo-coin-flip 0.85s ease-in-out forwards;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAKADH LOADER SYSTEM (Splash · Full-screen · Page · Inline)
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --nk-speed: 1;
+}
+
+.nk-root, .nk-root * { box-sizing: border-box }
+
+/* ── Layer (shared by full-screen, page, splash) ── */
+.nk-layer {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #929EAE;
+  opacity: 0; visibility: hidden;
+  transition:
+    opacity calc(450ms / var(--nk-speed)) ease-in-out,
+    visibility 0s linear calc(450ms / var(--nk-speed));
+}
+.nk-layer.nk-on { opacity: 1; visibility: visible; transition-delay: 0s }
+
+.nk-full {
+  background: radial-gradient(circle at 50% 45%, #0A1C32 0%, #06172B 45%, #020B18 100%);
+}
+.nk-page {
+  background: rgba(2, 11, 24, .55);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  z-index: 9990;
+  gap: 10px;
+}
+
+.nk-msg {
+  font-size: 12px; letter-spacing: .14em;
+  text-transform: uppercase; text-align: center;
+  padding: 0 24px; min-height: 1.2em;
+}
+.nk-page .nk-msg { font-size: 11px }
+
+.nk-lock { overflow: hidden !important }
+
+/* ── Loader SVG ── */
+.nk-svg { display: block; overflow: visible; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)) }
+.nk-lg { width: clamp(120px, 26vmin, 190px) }
+.nk-md { width: 68px }
+.nk-sm { width: 24px; height: 24px }
+
+/* Spinning ring */
+.nk-ring {
+  transform-origin: 50% 50%; transform-box: view-box;
+  animation: nk-spin calc(1400ms / var(--nk-speed)) linear infinite;
+}
+.nk-ring-slow {
+  animation-duration: calc(2600ms / var(--nk-speed));
+  animation-direction: reverse; opacity: .5;
+}
+@keyframes nk-spin { to { transform: rotate(360deg) } }
+
+/* Symbol fade-in */
+.nk-sym { opacity: 0; animation: nk-fade calc(700ms / var(--nk-speed)) ease-in-out forwards }
+@keyframes nk-fade { to { opacity: 1 } }
+
+/* Shimmer sweep */
+.nk-shine { animation: nk-sweep calc(1800ms / var(--nk-speed)) ease-in-out infinite }
+@keyframes nk-sweep { 0% { transform: translateX(-70px) } 60%, 100% { transform: translateX(130px) } }
+
+/* ── Splash stroke drawing ── */
+.nk-draw {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: nk-dash calc(700ms / var(--nk-speed)) ease-in-out forwards;
+}
+.nk-d1 { animation-delay: calc(500ms / var(--nk-speed)) }
+.nk-d2 { animation-delay: calc(700ms / var(--nk-speed)) }
+.nk-d3 { animation-delay: calc(900ms / var(--nk-speed)) }
+@keyframes nk-dash { to { stroke-dashoffset: 0 } }
+
+/* Ring draw-in */
+.nk-rr {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: nk-dash calc(900ms / var(--nk-speed)) ease-in-out forwards;
+}
+.nk-r1 { animation-delay: calc(200ms / var(--nk-speed)) }
+.nk-r2 { animation-delay: calc(380ms / var(--nk-speed)) }
+.nk-r3 { animation-delay: calc(560ms / var(--nk-speed)) }
+
+/* Splash glow */
+.nk-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(220, 225, 232, .10), transparent 55%);
+  opacity: 0;
+  animation: nk-fade calc(600ms / var(--nk-speed)) ease-in-out forwards;
+}
+
+/* Splash text rise */
+.nk-up {
+  opacity: 0; transform: translateY(12px);
+  animation: nk-up calc(700ms / var(--nk-speed)) ease-in-out forwards;
+}
+@keyframes nk-up { to { opacity: 1; transform: none } }
+
+/* Large splash SVG */
+.nk-xl { width: clamp(250px, 54vmin, 400px) }
+
+/* Late-appearing spinning ring */
+.nk-late {
+  transform-origin: 50% 50%; transform-box: view-box;
+  opacity: 0;
+  animation:
+    nk-spin calc(1400ms / var(--nk-speed)) linear infinite,
+    nk-fade calc(600ms / var(--nk-speed)) calc(1900ms / var(--nk-speed)) forwards;
+}
+
+/* Text wipe-in (horizontal) */
+.nk-wipe {
+  transform-box: fill-box; transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: nk-wipe calc(650ms / var(--nk-speed)) calc(1100ms / var(--nk-speed)) ease-in-out forwards;
+}
+@keyframes nk-wipe { to { transform: scaleX(1) } }
+
+/* Shimmer gradient delayed appearance */
+.nk-shine-g {
+  opacity: 0;
+  animation: nk-fade calc(500ms / var(--nk-speed)) calc(2100ms / var(--nk-speed)) forwards;
+}
+
+/* Vertical wipe-in */
+.nk-wipey {
+  transform-box: fill-box; transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: nk-wipey calc(600ms / var(--nk-speed)) ease-in-out forwards;
+}
+@keyframes nk-wipey { to { transform: scaleY(1) } }
+
+/* Diagonal band for mask-based shimmer */
+.nk-band { animation: nk-diag calc(2400ms / var(--nk-speed)) linear infinite }
+@keyframes nk-diag { from { transform: translateX(-150px) } to { transform: translateX(150px) } }
+
+/* Looping stroke animation (page/inline loaders) */
+.nk-loop {
+  stroke-dasharray: 1;
+  animation: nk-loop calc(2800ms / var(--nk-speed)) ease-in-out infinite;
+}
+.nk-loop:nth-child(2) { animation-delay: calc(180ms / var(--nk-speed)) }
+.nk-loop:nth-child(3) { animation-delay: calc(360ms / var(--nk-speed)) }
+.nk-loop:nth-child(4) { animation-delay: calc(600ms / var(--nk-speed)) }
+@keyframes nk-loop {
+  0%        { stroke-dashoffset: 1; opacity: 1 }
+  45%, 82%  { stroke-dashoffset: 0; opacity: 1 }
+  100%      { stroke-dashoffset: 0; opacity: 0 }
+}
+
+.nk-d5 { animation-delay: calc(1500ms / var(--nk-speed)) }
+.nk-emblem {
+  width: clamp(64px, 13vmin, 92px); height: auto;
+  border-radius: 50%;
+  animation-delay: calc(1500ms / var(--nk-speed));
+}
+.nk-tag { animation-delay: calc(2000ms / var(--nk-speed)) }
+
+/* Progress bar (slim bar at bottom of splash) */
+.nk-bar {
+  position: relative; width: 120px; height: 1px;
+  background: rgba(146, 158, 174, .25); overflow: hidden;
+  opacity: 0;
+  animation: nk-fade calc(500ms / var(--nk-speed)) calc(1900ms / var(--nk-speed)) forwards;
+}
+.nk-bar::after {
+  content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, #DCE1E8, transparent);
+  animation: nk-bar calc(1400ms / var(--nk-speed)) ease-in-out infinite;
+}
+@keyframes nk-bar { from { transform: translateX(-100%) } to { transform: translateX(260%) } }
+
+/* ── Top route-progress bar ── */
+.nk-top {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  z-index: 9995; overflow: hidden;
+  opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+.nk-top.nk-on { opacity: 1 }
+.nk-top::after {
+  content: ""; position: absolute; top: 0; height: 100%; width: 35%;
+  background: linear-gradient(90deg, transparent, #DCE1E8, transparent);
+  animation: nk-bar calc(1100ms / var(--nk-speed)) ease-in-out infinite;
+}
+
+/* ── Inline loaders (buttons / cards / tables) ── */
+.nk-busy { position: relative; pointer-events: none }
+.nk-inline { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0 }
+.nk-cover {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(6, 23, 43, .72);
+  border-radius: inherit; z-index: 5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   END NAKADH LOADER SYSTEM
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Splash-to-Hero Reveal Choreography (Content travels from Logo → Left, then Waves & Header) ── */
+html.nk-hero-pre-reveal #hero-content-col {
+  opacity: 0;
+  transform: translateX(min(32vw, 420px));
+}
+
+html.nk-hero-pre-reveal #hero-emblem-logo {
+  opacity: 0;
+}
+
+html.nk-hero-pre-reveal .emblem-waves {
+  opacity: 0;
+}
+
+html.nk-hero-pre-reveal header {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+html.nk-hero-revealing #hero-content-col {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.4s ease-out 0.06s,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.nk-hero-revealing #hero-emblem-logo {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+html.nk-hero-revealing .emblem-waves {
+  opacity: 1;
+  transition: opacity 0.8s ease 0.55s;
+}
+
+html.nk-hero-revealing header {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.45s ease 0.5s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+  }
+  /* Loader: skip all animations, show static state */
+  .nk-ring, .nk-late, .nk-shine, .nk-bar::after, .nk-top::after { animation: none !important }
+  .nk-draw, .nk-rr { animation: none !important; stroke-dashoffset: 0 !important }
+  .nk-sym, .nk-up, .nk-bar, .nk-glow, .nk-late { animation: none !important; opacity: 1 !important; transform: none !important }
+  .nk-wipe, .nk-wipey { animation: none !important; transform: none !important }
+  .nk-band { animation: none !important }
+  .nk-loop { animation: none !important; stroke-dasharray: none !important }
+  .nk-shine-g { animation: none !important; opacity: 0 !important }
+  .nk-layer { transition-duration: 1ms !important }
+  .nk-shine { display: none }
+  .logo-coin-link.is-flipping .brand-logo-img { animation: none !important }
+}
